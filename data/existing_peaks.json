@@ -1,0 +1,37 @@
+[
+  {
+    "peak_id": "existing-avala",
+    "name": "Avala",
+    "latitude": 44.6863,
+    "longitude": 20.5143,
+    "elevation_m": 511
+  },
+  {
+    "peak_id": "existing-tornik",
+    "name": "Tornik",
+    "latitude": 43.6544,
+    "longitude": 19.637,
+    "elevation_m": 1496
+  },
+  {
+    "peak_id": "existing-rtanj",
+    "name": "Rtanj - Siljak",
+    "latitude": 43.7733,
+    "longitude": 21.8936,
+    "elevation_m": 1565
+  },
+  {
+    "peak_id": "existing-midzor",
+    "name": "Midzor",
+    "latitude": 43.3947,
+    "longitude": 22.6814,
+    "elevation_m": 2169
+  },
+  {
+    "peak_id": "existing-kablar",
+    "name": "Kablar",
+    "latitude": 43.9176,
+    "longitude": 20.1942,
+    "elevation_m": 889
+  }
+]

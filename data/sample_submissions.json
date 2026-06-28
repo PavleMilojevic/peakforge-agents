@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Vidikovac Zora",
+    "latitude": 44.9,
+    "longitude": 20.9,
+    "user_note": "Possible local summit found during a weekend hike."
+  },
+  {
+    "name": "Avala North Marker",
+    "latitude": 44.6864,
+    "longitude": 20.5144,
+    "user_note": "This may be the same place as Avala."
+  },
+  {
+    "name": "Lowland Hillock",
+    "latitude": 45.4,
+    "longitude": 20.0,
+    "user_note": "Small rise visible from the trail."
+  }
+]

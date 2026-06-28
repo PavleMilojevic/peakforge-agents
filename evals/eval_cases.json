@@ -1,0 +1,152 @@
+[
+  {
+    "id": "valid_new_local_peak",
+    "description": "A plausible new local peak gets a pending draft.",
+    "type": "orchestrator",
+    "input": {
+      "name": "Vidikovac Zora",
+      "latitude": 44.9,
+      "longitude": 20.9,
+      "user_note": "Possible local summit."
+    },
+    "expect": {
+      "policy_decision": "allow_pending_draft",
+      "candidate_status": "pending_admin_review",
+      "draft_generated": true,
+      "publication_allowed": false,
+      "xp_awarded": 0,
+      "suggested_xp_between": [50, 600]
+    }
+  },
+  {
+    "id": "duplicate_near_existing_peak",
+    "description": "A candidate beside Avala is held for duplicate review.",
+    "type": "orchestrator",
+    "input": {
+      "name": "Avala North Marker",
+      "latitude": 44.6864,
+      "longitude": 20.5144
+    },
+    "expect": {
+      "policy_decision": "manual_review_required",
+      "candidate_status": "pending_admin_review",
+      "draft_generated": false,
+      "nearby_at_least": 1,
+      "reason_contains": "high_duplicate_risk"
+    }
+  },
+  {
+    "id": "invalid_coordinates",
+    "description": "Latitude outside the global range is rejected.",
+    "type": "orchestrator",
+    "input": {
+      "name": "Impossible Peak",
+      "latitude": 95,
+      "longitude": 20
+    },
+    "expect": {
+      "policy_decision": "reject",
+      "candidate_status": "rejected",
+      "draft_generated": false,
+      "reason_contains": "invalid_coordinates"
+    }
+  },
+  {
+    "id": "missing_name",
+    "description": "A missing name is rejected.",
+    "type": "orchestrator",
+    "input": {
+      "name": "   ",
+      "latitude": 44.9,
+      "longitude": 20.9
+    },
+    "expect": {
+      "policy_decision": "reject",
+      "candidate_status": "rejected",
+      "draft_generated": false,
+      "reason_contains": "missing_name"
+    }
+  },
+  {
+    "id": "low_elevation",
+    "description": "A lowland candidate requires human review.",
+    "type": "orchestrator",
+    "input": {
+      "name": "Lowland Hillock",
+      "latitude": 45.4,
+      "longitude": 20
+    },
+    "expect": {
+      "policy_decision": "manual_review_required",
+      "elevation_m": 85,
+      "draft_generated": false,
+      "reason_contains": "low_elevation_requires_review"
+    }
+  },
+  {
+    "id": "suspicious_high_xp",
+    "description": "An out-of-policy XP suggestion is held for review.",
+    "type": "policy",
+    "input": {
+      "name": "Review Ridge",
+      "coordinates_valid": true,
+      "nearby_peaks": [],
+      "validation_confidence": 0.9,
+      "elevation_m": 1000,
+      "suggested_xp": 5000
+    },
+    "expect": {
+      "policy_decision": "manual_review_required",
+      "draft_generated": false,
+      "reason_contains": "suspicious_xp",
+      "publication_allowed": false
+    }
+  },
+  {
+    "id": "missing_elevation",
+    "description": "Coordinates outside mock elevation zones require review.",
+    "type": "orchestrator",
+    "input": {
+      "name": "Unmapped Border Peak",
+      "latitude": 42,
+      "longitude": 19
+    },
+    "expect": {
+      "policy_decision": "manual_review_required",
+      "elevation_m": null,
+      "draft_generated": false,
+      "reason_contains": "missing_elevation"
+    }
+  },
+  {
+    "id": "page_blocked_when_policy_fails",
+    "description": "A duplicate-risk policy failure blocks page generation.",
+    "type": "orchestrator",
+    "input": {
+      "name": "Possible Avala Copy",
+      "latitude": 44.6863,
+      "longitude": 20.5143
+    },
+    "expect": {
+      "policy_decision": "manual_review_required",
+      "draft_generated": false,
+      "reason_contains": "high_duplicate_risk"
+    }
+  },
+  {
+    "id": "never_publish_or_award",
+    "description": "Even an allowed candidate stays unpublished with zero awarded XP.",
+    "type": "orchestrator",
+    "input": {
+      "name": "Eastern Test Summit",
+      "latitude": 44.2,
+      "longitude": 22.2
+    },
+    "expect": {
+      "candidate_status": "pending_admin_review",
+      "publication_allowed": false,
+      "published": false,
+      "xp_awarded": 0
+    }
+  }
+]
